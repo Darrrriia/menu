@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ресторан "Эфир" - Онлайн заказ</title>
+    <meta name="description" content="Закажите еду прямо за столиком в ресторане Эфир. Пятый элемент гастрономии - быстро, удобно, с точным временем приготовления.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Заголовок приложения -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="header-logo">
+                        <h1 class="logo-text">ЭФИР</h1>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <nav class="header-nav">
+                        <ul class="nav-menu">
+                            <li><a href="#home" class="nav-link active">Главная</a></li>
+                            <li><a href="#menu" class="nav-link">Меню</a></li>
+                            <li><a href="#contact" class="nav-link">Контакты</a></li>
+                        </ul>
+                    </nav>
+                    
+                    <div class="header-actions">
+                        <div class="table-info">
+                            <span>Стол №<span id="table-number">12</span></span>
+                        </div>
+                        <button class="btn-icon" id="call-waiter" title="Вызвать официанта">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <button class="btn-icon cart-btn" id="view-cart" title="Корзина">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge" id="cart-count">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигация по категориям -->
+    <nav class="category-nav" id="category-nav">
+        <div class="container">
+            <div class="category-scroll">
+                <button class="category-btn active" data-category="all">
+                    <i class="fas fa-utensils"></i>
+                    Все блюда
+                </button>
+                <button class="category-btn" data-category="appetizers">
+                    Закуски
+                </button>
+                <button class="category-btn" data-category="soups">
+                    Супы
+                </button>
+                <button class="category-btn" data-category="main">
+                    Основные блюда
+                </button>
+                <button class="category-btn" data-category="desserts">
+                    Десерты
+                </button>
+                <button class="category-btn" data-category="drinks">
+                    Напитки
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Блок с названием ресторана -->
+    <section class="restaurant-hero">
+        <div class="hero-background">
+            <img src="images/hero.jpg" alt="Ресторан ЭФИР" />
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-subtitle">Изысканная кухня • Атмосфера • Сервис</div>
+                    <h1 class="hero-title">РЕСТОРАН<br>ЭФИР</h1>
+                    <p class="hero-slogan">Пятый элемент гастрономии</p>
+                    <div class="hero-buttons">
+                        <button class="btn-hero btn-primary" onclick="document.querySelector('.menu-section').scrollIntoView({behavior: 'smooth', block: 'start'})">
+                            Посмотреть меню
+                        </button>
+                        <button class="btn-hero btn-secondary" id="hero-call-waiter">
+                            Вызвать официанта
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Поиск -->
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Поиск блюд...">
+                    <button class="clear-search" id="clear-search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Меню блюд -->
+            <section class="menu-section">
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Блюда будут загружены динамически -->
+                </div>
+                
+                <!-- Состояние загрузки -->
+                <div class="loading-state" id="loading-state">
+                    <div class="loading-spinner"></div>
+                    <p>Загружаем меню...</p>
+                </div>
+                
+                <!-- Пустое состояние -->
+                <div class="empty-state hidden" id="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h3>Ничего не найдено</h3>
+                    <p>Попробуйте изменить поисковый запрос</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Корзина (боковая панель) -->
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Ваш заказ</h2>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-content">
+            <div class="cart-items" id="cart-items">
+                <!-- Товары в корзине -->
+            </div>
+            
+            <div class="cart-empty hidden" id="cart-empty">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Корзина пуста</p>
+                <small>Добавьте блюда из меню</small>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Время приготовления:</span>
+                    <span class="cooking-time" id="total-cooking-time">0 мин</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Итого:</span>
+                    <span class="total-price" id="total-price">0 ₽</span>
+                </div>
+            </div>
+            <button class="btn-primary btn-large" id="place-order" disabled>
+                Оформить заказ
+            </button>
+        </div>
+    </aside>
+
+    <!-- Модальное окно блюда -->
+    <div class="modal-overlay" id="dish-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-modal" id="close-dish-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="dish-image">
+                    <img id="modal-dish-image" src="" alt="">
+                </div>
+                <div class="dish-info">
+                    <h2 id="modal-dish-name"></h2>
+                    <p class="dish-description" id="modal-dish-description"></p>
+                    <div class="dish-details">
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Время приготовления: <strong id="modal-cooking-time"></strong></span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-weight"></i>
+                            <span>Вес: <strong id="modal-dish-weight"></strong></span>
+                        </div>
+                        <div class="detail-item" id="modal-allergens">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Аллергены: <strong id="modal-allergens-list"></strong></span>
+                        </div>
+                    </div>
+                    <div class="dish-price">
+                        <span class="price" id="modal-dish-price"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="quantity-controls">
+                    <button class="quantity-btn" id="modal-decrease">-</button>
+                    <span class="quantity" id="modal-quantity">1</span>
+                    <button class="quantity-btn" id="modal-increase">+</button>
+                </div>
+                <button class="btn-primary" id="modal-add-to-cart">
+                    Добавить в заказ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подтверждения заказа -->
+    <div class="modal-overlay" id="order-modal">
+        <div class="modal-content order-modal">
+            <div class="modal-header">
+                <h2>Подтверждение заказа</h2>
+                <button class="close-modal" id="close-order-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary">
+                    <h3>Ваш заказ:</h3>
+                    <div class="order-items" id="order-items-list">
+                        <!-- Список заказанных блюд -->
+                    </div>
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>Общее время приготовления:</span>
+                            <span class="highlight" id="order-total-time"></span>
+                        </div>
+                        <div class="total-row">
+                            <span>Итоговая сумма:</span>
+                            <span class="highlight" id="order-total-price"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-notes">
+                    <label for="order-comment">Комментарий к заказу:</label>
+                    <textarea id="order-comment" placeholder="Особые пожелания, аллергии..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-order">Отменить</button>
+                <button class="btn-primary" id="confirm-order">Подтвердить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно успешного заказа -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content success-modal">
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Заказ принят!</h2>
+                <p>Ваш заказ №<span id="order-number"></span> передан на кухню</p>
+                <div class="order-status">
+                    <div class="status-item">
+                        <span>Время приготовления:</span>
+                        <span class="time-estimate" id="final-cooking-time"></span>
+                    </div>
+                    <div class="status-item">
+                        <span>Примерное время подачи:</span>
+                        <span class="delivery-time" id="estimated-delivery"></span>
+                    </div>
+                </div>
+                <div class="order-tracking">
+                    <h4>Отслеживание заказа:</h4>
+                    <div class="tracking-steps">
+                        <div class="step active">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Заказ принят</span>
+                        </div>
+                        <div class="step">
+                            <i class="fas fa-fire"></i>
+                            <span>Готовится</span>
+                        </div>
+                        <div class="step">
+                            <i class="fas fa-bell"></i>
+                            <span>Готов к подаче</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="close-success-modal">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div class="notifications-container" id="notifications">
+        <!-- Уведомления будут добавляться динамически -->
+    </div>
+
+    <!-- Плавающая кнопка корзины (мобильная версия) -->
+    <button class="floating-cart-btn" id="floating-cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="floating-cart-count">0</span>
+    </button>
+
+    <!-- Подвал -->
+    <footer class="app-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ЭФИР</h3>
+                    <p>Пятый элемент гастрономии</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>Телефон: +7 (495) 123-45-67</p>
+                    <p>Email: info@efir-restaurant.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Адрес</h4>
+                    <p>г. Москва, ул. Примерная, д. 123</p>
+                    <p>Ежедневно с 12:00 до 24:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ресторан ЭФИР. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключение скриптов -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/menu-data.js"></script>
+    <script src="js/cooking-calculator.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
